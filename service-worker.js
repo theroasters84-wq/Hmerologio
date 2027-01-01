@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fasting-calendar-v12'; // Αλλαγή ονόματος για να φορτωθεί το νέο JSON
+const CACHE_NAME = 'fasting-calendar-v13'; // Αλλαγή ονόματος για να φορτωθεί το νέο JSON
 const urlsToCache = [
     './',
     './index.html',
