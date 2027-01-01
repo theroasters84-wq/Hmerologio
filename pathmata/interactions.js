@@ -123,7 +123,16 @@ window.openRecipesModal = function(index) {
     listContainer.innerHTML = '';
     
     if (day.recipes && day.recipes.length > 0) {
+        let currentMeal = '';
         day.recipes.forEach(recipe => {
+            // Τίτλος «Μεσημέρι» / «Βράδυ» όταν αλλάζει το γεύμα
+            if (recipe.meal && recipe.meal !== currentMeal) {
+                currentMeal = recipe.meal;
+                const mealTitle = document.createElement('li');
+                mealTitle.style.cssText = 'list-style: none; margin: 14px 0 6px -20px; font-weight: bold; color: #2c3e50;';
+                mealTitle.textContent = (currentMeal === 'Βράδυ' ? '🌙 ' : '☀️ ') + currentMeal;
+                listContainer.appendChild(mealTitle);
+            }
             const li = document.createElement('li');
             let content = recipe.name;
             if (recipe.time) {
