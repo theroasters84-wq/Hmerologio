@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Olea AI, παρουσίαση</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Σύντομη παρουσίαση του Olea AI: τι χρειάζεται ο ελαιώνας σας και πότε.">
+<link rel="icon" href="img/olea.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&family=Literata:wght@600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#22301b;color:#39452f;color-scheme:light;font:clamp(17px,1.55vw,24px)/1.45 Commissioner,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3,.huge,.num{font-family:Literata,Georgia,serif;font-weight:600;color:#22301b;line-height:1.14}
+h1{font-size:clamp(56px,9vw,128px)}
+h2{font-size:clamp(30px,4vw,60px);text-wrap:balance}
+h3{font-size:clamp(20px,1.9vw,30px)}
+a{color:inherit}
+:focus-visible{outline:3px solid #f2d675;outline-offset:3px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px clamp(16px,3vw,40px);color:#dde5c4;font-size:16px}
+.bar a,.bar button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.bar button{width:56px;border:0;border-radius:10px;background:#3d6b4b;color:#fff;cursor:pointer}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bar div{display:flex;gap:10px;align-items:center}
+main{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+main::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;flex-direction:column;background:#f7f5ea;padding:clamp(28px,5vw,88px) clamp(20px,7vw,128px)}
+section>div{margin-block:auto;display:grid;gap:clamp(24px,4vw,60px);width:100%;max-width:1500px;margin-inline:auto}
+.tint{background:#e6ead0}
+.dark{background:#22301b;color:#dde5c4;position:relative}
+.dark h1,.dark h2{color:#f7f5ea}
+.lead{font-size:clamp(20px,2.3vw,36px);line-height:1.35;max-width:36em}
+.stat{display:flex;flex-wrap:wrap;align-items:center;gap:16px 64px}.stat .lead{flex:1 1 300px}
+.huge{font-size:clamp(68px,11vw,170px);line-height:1;color:#3d6b4b;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 56px}.cols.two{grid-template-columns:1fr 1fr}
+.cols>div{display:grid;gap:10px;align-content:start}
+.num{font-size:clamp(40px,4vw,60px);color:#3d6b4b}
+dl>div{display:grid;grid-template-columns:2fr 5fr;gap:4px 24px;padding:clamp(9px,1vw,16px) 0;border-bottom:2px solid #c9d0ae}
+dt{font-weight:700}
+.src{font-size:15px;color:#56634a}
+.btn{justify-self:start;display:inline-flex;align-items:center;min-height:56px;padding:12px 30px;border-radius:12px;background:#f2d675;color:#22301b;font-weight:700;text-decoration:none}
+.trees{position:absolute;right:0;bottom:0;width:min(56%,860px);opacity:.9}
+.dark>div{position:relative;z-index:1}
+@media(max-width:760px){.cols:not(.two)>div{grid-template-columns:44px 1fr;gap:4px 8px}.cols:not(.two)>div>p:last-child{grid-column:2}.num{font-size:34px}.tint>div{gap:20px}dl>div{padding:7px 0;gap:0}.cols,.cols.two{grid-template-columns:1fr;gap:22px}dl>div{grid-template-columns:1fr}.cover>div{margin-top:8vh}.trees{width:100%}}
+@media(prefers-reduced-motion:reduce){main{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="./#olea">Πίσω στις εφαρμογές</a><a href="https://olea-ai-4vz0.onrender.com">Άνοιγμα Olea AI</a></div>
+<main tabindex="0" aria-label="Διαφάνειες">
+<section class="dark cover"><div>
+ <h1>Olea AI</h1>
+ <p class="lead">Τι χρειάζεται ο ελαιώνας σας και πότε, από τον καιρό, τον δορυφόρο και το ιστορικό του κτήματος.</p>
+</div>
+<svg class="trees" viewBox="0 0 860 260" aria-hidden="true"><defs><g id="t"><path d="M-8 0C-4-30-14-44-20-62M6 0C4-30 14-44 22-60" stroke="#6b5540" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M-66-78c-8-36 22-56 44-50 14-24 54-20 60 2 30 0 40 34 22 54-20 22-106 24-126-6z" fill="#6f8f56"/><path d="M-66-78c20 14 84 18 128-6-4 34-104 42-128 6z" fill="#557342"/><path d="M-42-100c6-14 20-18 32-14M8-116c10-8 24-6 30 4" stroke="#a5bf82" stroke-width="7" fill="none" stroke-linecap="round"/></g></defs><path d="M0 260c160-70 480-96 860-70v70z" fill="#3d5230"/><use href="#t" transform="translate(300 214)"/><use href="#t" transform="translate(760 204)"/><use href="#t" transform="translate(530 236) scale(1.45)"/></svg>
+</section>
+<section><div>
+ <h2>Ο δάκος κοστίζει κάθε χρόνο μέρος της σοδειάς</h2>
+ <div class="stat"><p class="huge">5-15%</p><p class="lead">της συνολικής παραγωγής ελιάς χάνεται κάθε χρόνο από τον δάκο, σύμφωνα με εκτιμήσεις.</p></div>
+ <p class="lead">Ο χρόνος του ψεκασμού μετράει. Αν γίνει νωρίς ή αργά, πληρώνετε φάρμακο και εργασία χωρίς να προστατεύετε τον καρπό.</p>
+ <p class="src">Πηγή: Stavrianakis κ.ά., Utilizing Olive Fly Ecology Towards Sustainable Pest Management, Biology, 2025</p>
+</div></section>
+<section class="tint"><div>
+ <h2>Από τον χάρτη στην επόμενη δουλειά</h2>
+ <div class="cols">
+  <div><p class="num">1</p><h3>Σχεδιάζετε το κτήμα</h3><p>Το σημειώνετε στον χάρτη και δηλώνετε την ποικιλία.</p></div>
+  <div><p class="num">2</p><h3>Μαζεύει τα δεδομένα</h3><p>Καιρός, δορυφορική εικόνα, βαθμοημέρες και οι εργασίες που έχετε ήδη κάνει.</p></div>
+  <div><p class="num">3</p><h3>Προτείνει τι και πότε</h3><p>Λίπανση, πότισμα, κλάδεμα ή ψεκασμός, και πότε να μην ψεκάσετε.</p></div>
+ </div>
+ <p>Οι προτάσεις είναι βοήθημα. Πριν από ψεκασμό ή λίπανση, επιβεβαιώστε με γεωπόνο.</p>
+</div></section>
+<section><div>
+ <h2>Τι κάνει η εφαρμογή</h2>
+ <dl>
+  <div><dt>Δορυφορικοί χάρτες</dt><dd>Βλάστηση (NDVI) και υγρασία (NDWI) για κάθε κτήμα</dd></div>
+  <div><dt>Βαθμοημέρες</dt><dd>Εκτίμηση για τις γενιές δάκου και πυρηνοτρήτη και για την άνθιση</dd></div>
+  <div><dt>AI γεωπόνος</dt><dd>Απαντήσεις, συνταγές και διάγνωση από φωτογραφία</dd></div>
+  <div><dt>AI γραμματέας</dt><dd>Καταγραφή εργασιών και εξόδων με τη φωνή</dd></div>
+  <div><dt>Αποθήκη και οικονομικά</dt><dd>Υλικά, έσοδα και έξοδα ανά κτήμα</dd></div>
+  <div><dt>Λογαριασμός γεωπόνου</dt><dd>Παρακολούθηση των κτημάτων των πελατών του</dd></div>
+ </dl>
+</div></section>
+<section class="tint"><div>
+ <h2>Για ποιους είναι</h2>
+ <div class="cols two">
+  <div><h3>Ελαιοπαραγωγοί</h3><p>Για να ξέρετε τι χρειάζεται το δικό σας κτήμα και πόσο σας κοστίζει.</p></div>
+  <div><h3>Γεωπόνοι</h3><p>Για να παρακολουθείτε πολλούς πελάτες με κοινή εικόνα για κάθε κτήμα.</p></div>
+ </div>
+ <div class="stat"><p class="huge">753.000</p><p class="lead">εκτάρια ελαιώνων είχε η Ελλάδα το 2021, πάνω από 7,5 εκατ. στρέμματα.</p></div>
+ <p class="src">Πηγή έκτασης: Agriculture (MDPI), 2023, 13(12), 2194</p>
+</div></section>
+<section class="dark"><div>
+ <h2>Δείτε το στο δικό σας κτήμα</h2>
+ <p class="lead">Φτιάχνετε λογαριασμό, σχεδιάζετε το κτήμα στον χάρτη και βλέπετε τις πρώτες προτάσεις.</p>
+ <a class="btn" href="https://olea-ai-4vz0.onrender.com">Άνοιγμα Olea AI</a>
+</div></section>
+</main>
+<div class="bar"><span id="pos" aria-live="polite">1 από 6</span><div>
+ <button id="prev" aria-label="Προηγούμενη διαφάνεια"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+ <button id="next" aria-label="Επόμενη διαφάνεια"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
+<script>
+{
+ const m=document.querySelector('main'),n=m.children.length,$=i=>document.getElementById(i);
+ const at=()=>Math.round(m.scrollLeft/m.clientWidth);
+ const show=()=>{const i=at();$('pos').textContent=`${i+1} από ${n}`;$('prev').disabled=i===0;$('next').disabled=i===n-1};
+ const go=d=>m.scrollTo({left:Math.max(0,Math.min(n-1,at()+d))*m.clientWidth});
+ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+ addEventListener('keydown',e=>{const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(d)}});
+ m.addEventListener('scroll',show,{passive:true});show();
+}
+</script>
+</body>
+</html>
