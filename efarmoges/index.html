@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* χωρίς την τελική κάθετο δεν βρίσκονται οι εικόνες */if(/\/efarmoges$/.test(location.pathname))location.replace(location.pathname+'/'+location.hash)</script>
 <title>Οι εφαρμογές μας</title>
-<meta name="claude:search" content="Ελληνική σελίδα παρουσίασης πέντε εφαρμογών: BellGo για εστίαση, Μεροκαματάκι για τα οικονομικά καταστήματος, AgroGo για αγροτικά συνεργεία, Olea AI για ελαιώνες και Eutrophia για νηστείες και φαγητό. Κάθε εφαρμογή έχει περιγραφή και σύνδεσμο. Εικονογραφημένος δρόμος χωριού στην κορυφή. App portfolio, landing page.">
+<meta name="claude:search" content="Ελληνική σελίδα παρουσίασης πέντε εφαρμογών: BellGo για εστίαση, Μεροκαματάκι για τα οικονομικά καταστήματος, AgroGo για αγροτικά συνεργεία, Olea AI για ελαιώνες και Eutrophia για νηστείες και φαγητό. Κάθε εφαρμογή έχει περιγραφή και σύνδεσμο. Εικονογραφημένος δρόμος χωριού με κίνηση, όπου κάθε μαγαζί πατιέται και οδηγεί στην εφαρμογή του. App portfolio, landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Πέντε ελληνικές εφαρμογές για το μαγαζί, το χωράφι και το σπίτι. Δείτε τι κάνει η καθεμία και μπείτε.">
 <link rel="icon" href="img/bellgo.png">
@@ -81,7 +81,37 @@ footer b{margin-right:auto}
  nav a{align-items:flex-start;gap:10px}nav img{width:40px;height:40px}
  .btn{width:100%;justify-content:center}.btns{width:100%}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* κίνηση */
+.spot{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;transition:transform .28s cubic-bezier(.3,1.6,.5,1)}
+.spot:hover,.spot:focus-visible{transform:scale(1.045)}
+.spot:active{transform:scale(.98)}
+.spot:focus-visible{outline:4px solid #e2452f;outline-offset:2px}
+.glow{transition:fill .25s}.spot:hover .glow{fill:#ffd23f}
+.btn{transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(0) scale(.97)}
+nav a{box-shadow:inset 0 -4px transparent;transition:box-shadow .25s}
+nav a[aria-current]{box-shadow:inset 0 -4px #f4cf5c}
+nav img{transition:transform .25s}nav a:hover img{transform:rotate(-6deg) scale(1.1)}
+.feat li{transition:padding .25s}
+@media(hover:hover){.feat li:hover{padding-left:12px}}
+@media(min-width:901px){nav{position:sticky;top:0;z-index:5}nav a{padding-block:14px}html{scroll-padding-top:76px}}
+@media(prefers-reduced-motion:no-preference){
+ .cloud{animation:drift 26s ease-in-out infinite alternate}.cloud+.cloud{animation-duration:34s;animation-direction:alternate-reverse}
+ .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}.sway+.sway{animation-delay:-2s}
+ .steam{animation:steam 2.4s ease-in-out infinite}
+ .bell{transform-box:fill-box;transform-origin:50% 100%}.spot:hover .bell,.spot:focus-visible .bell{animation:ring .5s 2}
+ .ride-by{transform:translateX(-160px);animation:go 13s linear 1s 4}.bob{animation:bob .35s ease-in-out infinite alternate}
+ .wait{opacity:0;transform:translateY(26px)}
+ .come{transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.3,1);transition-delay:calc(var(--i,0)*80ms)}
+ .logo-in{animation:ring .6s .25s}
+}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(90px)}}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(5px)}50%{opacity:1}100%{opacity:0;transform:translateY(-7px)}}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-7deg)}}
+@keyframes go{from{transform:translateX(-160px)}to{transform:translateX(1560px)}}
+@keyframes bob{to{transform:translateY(-2.5px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spot,.btn,.feat li,nav img{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -90,7 +120,7 @@ footer b{margin-right:auto}
   <h1>Πέντε εφαρμογές για το μαγαζί, το χωράφι και το σπίτι</h1>
   <p>Δείτε τι κάνει η καθεμία, σε ποιον ταιριάζει και μπείτε κατευθείαν.</p>
  </div>
- <svg class="street" viewBox="0 0 1400 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Δρόμος χωριού με καφέ, κατάστημα και κουζίνα, και δίπλα χωράφι και ελαιώνας">
+ <svg class="street" viewBox="0 0 1400 460" preserveAspectRatio="xMidYMax slice" role="group" aria-label="Δρόμος χωριού με καφέ, κατάστημα και κουζίνα, και δίπλα χωράφι και ελαιώνας">
   <defs>
    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bfe5ee"/><stop offset="1" stop-color="#f3f6e4"/></linearGradient>
    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5eef3"/><stop offset="1" stop-color="#8fc3d1"/></linearGradient>
@@ -98,25 +128,27 @@ footer b{margin-right:auto}
   </defs>
   <rect width="1400" height="460" fill="url(#s)"/>
   <circle cx="1130" cy="92" r="44" fill="#fbe08a"/>
+  <g class="cloud"><path transform="translate(250 60) scale(1)" d="M0 40a22 22 0 018-42 34 34 0 0164-8 26 26 0 0140 20 18 18 0 01-2 30z" fill="#fff" opacity=".85"/></g><g class="cloud"><path transform="translate(900 40) scale(.8)" d="M0 40a22 22 0 018-42 34 34 0 0164-8 26 26 0 0140 20 18 18 0 01-2 30z" fill="#fff" opacity=".85"/></g>
   <path d="M0 250C160 150 300 210 430 170S720 90 900 180s300 20 500-20v300H0z" fill="#a9d0cf"/>
   <path d="M0 300c200-70 380-30 600-60s520-50 800 20v200H0z" fill="#8fb98a"/>
   <!-- χωράφι -->
   <path d="M0 330c110-34 240-36 350-10v140H0z" fill="#e8b93f"/>
   <path d="M20 440L120 322M90 440l70-122M165 440l40-124M240 440l8-122M315 440l-26-120" stroke="#c6932a" stroke-width="7"/>
   <!-- τρακτέρ -->
-  <g transform="translate(120 268)"><path d="M8 46V-6h58l10 52z" fill="#fff"/><path d="M16 42V2h44l7 40z" fill="url(#g)"/><path d="M0-14h76v10H0z" fill="#a82d1d"/><path d="M-6 44h150c8 0 12 6 12 14v34H-6z" fill="#e2452f"/><path d="M-6 74h162v18H-6z" fill="#a82d1d"/><path d="M126 44V8h9v36z" fill="#14263a"/><circle cx="24" cy="92" r="42" fill="#14263a"/><circle cx="24" cy="92" r="20" fill="#f4cf5c"/><circle cx="134" cy="106" r="27" fill="#14263a"/><circle cx="134" cy="106" r="12" fill="#f4cf5c"/></g>
-  <g transform="translate(196 216)"><rect x="-64" y="-26" width="128" height="40" rx="6" fill="#2f5121"/><text y="3" fill="#fff">AgroGo</text></g>
+  <a class="spot" href="#agrogo" aria-label="AgroGo"><g transform="translate(120 268)"><path d="M8 46V-6h58l10 52z" fill="#fff"/><path d="M16 42V2h44l7 40z" fill="url(#g)"/><path d="M0-14h76v10H0z" fill="#a82d1d"/><path d="M-6 44h150c8 0 12 6 12 14v34H-6z" fill="#e2452f"/><path d="M-6 74h162v18H-6z" fill="#a82d1d"/><path d="M126 44V8h9v36z" fill="#14263a"/><circle cx="24" cy="92" r="42" fill="#14263a"/><circle cx="24" cy="92" r="20" fill="#f4cf5c"/><circle cx="134" cy="106" r="27" fill="#14263a"/><circle cx="134" cy="106" r="12" fill="#f4cf5c"/></g>
+  <g transform="translate(196 216)"><rect x="-64" y="-26" width="128" height="40" rx="6" fill="#2f5121"/><text y="3" fill="#fff">AgroGo</text></g></a>
   <!-- κουζίνα / σπίτι -->
-  <g transform="translate(350 168)"><path d="M0 60h180v212H0z" fill="#fff6e2"/><path d="M140 60h40v212h-40z" fill="#ecdcb9"/><path d="M-16 62L90-8 196 62z" fill="#c9573a"/><path d="M90-8l106 70h-52z" fill="#a24027"/><rect x="18" y="76" width="144" height="36" rx="6" fill="#244a33"/><text x="90" y="102" fill="#ecc97a">Eutrophia</text><rect x="22" y="132" width="76" height="66" fill="#244a33"/><path d="M28 138h64v54H28z" fill="#ffe3a0"/><path d="M42 168h36v14c0 6-4 10-10 10H52c-6 0-10-4-10-10z" fill="#c9573a"/><path d="M38 164h44v6H38z" fill="#7e3120"/><path d="M52 158c-5-6 5-8 0-14M66 158c-5-6 5-8 0-14" stroke="#fff" stroke-width="3" fill="none"/><path d="M116 138h46v134h-46z" fill="#244a33"/><circle cx="153" cy="208" r="4" fill="#ecc97a"/></g>
+  <a class="spot" href="#eutrophia" aria-label="Eutrophia"><g transform="translate(350 168)"><path d="M0 60h180v212H0z" fill="#fff6e2"/><path d="M140 60h40v212h-40z" fill="#ecdcb9"/><path d="M-16 62L90-8 196 62z" fill="#c9573a"/><path d="M90-8l106 70h-52z" fill="#a24027"/><rect x="18" y="76" width="144" height="36" rx="6" fill="#244a33"/><text x="90" y="102" fill="#ecc97a">Eutrophia</text><rect x="22" y="132" width="76" height="66" fill="#244a33"/><path d="M28 138h64v54H28z" fill="#ffe3a0" class="glow"/><path d="M42 168h36v14c0 6-4 10-10 10H52c-6 0-10-4-10-10z" fill="#c9573a"/><path d="M38 164h44v6H38z" fill="#7e3120"/><path class="steam" d="M52 158c-5-6 5-8 0-14M66 158c-5-6 5-8 0-14" stroke="#fff" stroke-width="3" fill="none"/><path d="M116 138h46v134h-46z" fill="#244a33"/><circle cx="153" cy="208" r="4" fill="#ecc97a"/></g></a>
   <!-- BellGo καφέ -->
-  <g transform="translate(560 128)"><path d="M0 0h260v312H0z" fill="#fdfdfb"/><path d="M216 0h44v312h-44z" fill="#dfe7e4"/><path d="M-8-12h276v16H-8z" fill="#0b7a4b"/><rect x="44" y="22" width="172" height="48" rx="8" fill="#0b7a4b"/><text x="130" y="55" fill="#fff" style="font-size:29px">BellGo</text><path d="M20 152h132v104H20z" fill="url(#g)"/><path d="M34 236l50-84h26l-50 84z" fill="#fff" opacity=".45"/><path d="M174 152h64v160h-64z" fill="#0a5a38"/><path d="M184 164h44v84h-44z" fill="url(#g)"/><path d="M4 92h252l18 50H-14z" fill="#fff"/><path d="M4 92h42l-6 50h-54zM88 92h42v50H82zM172 92h42l10 50h-46z" fill="#e2452f"/><path d="M-14 142h288v8H-14z" fill="#b9c6c1"/><g transform="translate(60 262)"><path d="M-36 0h72v7h-72zM-4 7h8v43h-8z" fill="#14263a"/><path d="M-16-3a16 15 0 0132 0z" fill="#ecc463"/><circle cy="-20" r="4" fill="#ecc463"/></g></g>
+  <a class="spot" href="#bellgo" aria-label="BellGo"><g transform="translate(560 128)"><path d="M0 0h260v312H0z" fill="#fdfdfb"/><path d="M216 0h44v312h-44z" fill="#dfe7e4"/><path d="M-8-12h276v16H-8z" fill="#0b7a4b"/><rect x="44" y="22" width="172" height="48" rx="8" fill="#0b7a4b"/><text x="130" y="55" fill="#fff" style="font-size:29px">BellGo</text><path d="M20 152h132v104H20z" fill="url(#g)"/><path d="M34 236l50-84h26l-50 84z" fill="#fff" opacity=".45"/><path d="M174 152h64v160h-64z" fill="#0a5a38"/><path d="M184 164h44v84h-44z" fill="url(#g)"/><path d="M4 92h252l18 50H-14z" fill="#fff"/><path d="M4 92h42l-6 50h-54zM88 92h42v50H82zM172 92h42l10 50h-46z" fill="#e2452f"/><path d="M-14 142h288v8H-14z" fill="#b9c6c1"/><g transform="translate(60 262)"><path d="M-36 0h72v7h-72zM-4 7h8v43h-8z" fill="#14263a"/><g class="bell"><path d="M-16-3a16 15 0 0132 0z" fill="#ecc463"/><circle cy="-20" r="4" fill="#ecc463"/></g></g></g></a>
   <!-- Μεροκαματάκι -->
-  <g transform="translate(838 160)"><path d="M0 0h216v280H0z" fill="#3a6ea8"/><path d="M180 0h36v280h-36z" fill="#2b5687"/><path d="M-8-10h232v14H-8z" fill="#0f2f55"/><rect x="10" y="20" width="196" height="42" rx="6" fill="#0f2f55"/><text x="108" y="49" fill="#f0c463">Μεροκαματάκι</text><path d="M18 88h116v112H18z" fill="#fff"/><path d="M24 94h104v100H24z" fill="#ffe9b3"/><path d="M44 158h66v36H44z" fill="#0f2f55"/><path d="M52 134h50v24H52z" fill="#fff"/><path d="M58 140h38v10H58z" fill="#0b7a4b"/><path d="M52 168h8v6h-8zM66 168h8v6h-8zM80 168h8v6h-8zM52 180h8v6h-8zM66 180h8v6h-8zM80 180h8v6h-8z" fill="#f0c463"/><path d="M152 88h50v192h-50z" fill="#0f2f55"/><path d="M160 98h34v88h-34z" fill="url(#g)"/></g>
+  <a class="spot" href="#merokamataki" aria-label="Μεροκαματάκι"><g transform="translate(838 160)"><path d="M0 0h216v280H0z" fill="#3a6ea8"/><path d="M180 0h36v280h-36z" fill="#2b5687"/><path d="M-8-10h232v14H-8z" fill="#0f2f55"/><rect x="10" y="20" width="196" height="42" rx="6" fill="#0f2f55"/><text x="108" y="49" fill="#f0c463">Μεροκαματάκι</text><path d="M18 88h116v112H18z" fill="#fff"/><path d="M24 94h104v100H24z" fill="#ffe9b3" class="glow"/><path d="M44 158h66v36H44z" fill="#0f2f55"/><path d="M52 134h50v24H52z" fill="#fff"/><path d="M58 140h38v10H58z" fill="#0b7a4b"/><path d="M52 168h8v6h-8zM66 168h8v6h-8zM80 168h8v6h-8zM52 180h8v6h-8zM66 180h8v6h-8zM80 180h8v6h-8z" fill="#f0c463"/><path d="M152 88h50v192h-50z" fill="#0f2f55"/><path d="M160 98h34v88h-34z" fill="url(#g)"/></g></a>
   <!-- ελαιώνας -->
   <path d="M1054 350c110-30 230-34 346-16v126h-346z" fill="#a9b877"/>
-  <use href="#tree" transform="translate(1130 366) scale(.8)"/><use href="#tree" transform="translate(1344 362) scale(.8)"/><use href="#tree" transform="translate(1240 416) scale(1.15)"/>
-  <g transform="translate(1240 212)"><rect x="-66" y="-26" width="132" height="40" rx="6" fill="#3c6a49"/><text y="3" fill="#fff">Olea AI</text></g>
+  <a class="spot" href="#olea" aria-label="Olea AI"><g class="sway"><use href="#tree" transform="translate(1130 366) scale(.8)"/></g><g class="sway"><use href="#tree" transform="translate(1344 362) scale(.8)"/></g><g class="sway"><use href="#tree" transform="translate(1240 416) scale(1.15)"/></g>
+  <g transform="translate(1240 212)"><rect x="-66" y="-26" width="132" height="40" rx="6" fill="#3c6a49"/><text y="3" fill="#fff">Olea AI</text></g></a>
   <path d="M0 430h1400v30H0z" fill="#d9d3c3"/><path d="M0 430h1400v6H0z" fill="#b9b29f"/>
+  <g class="ride-by" aria-hidden="true"><g class="bob"><path d="M-52 404h40v-38h-40z" fill="#0b7a4b"/><path d="M-52 366h40v8h-40z" fill="#0a5a38"/><path d="M-38 386l6 7 12-13" stroke="#fff" stroke-width="5" fill="none"/><path d="M-56 418c0-12 10-16 24-16h24c6 0 8 14 16 14h16l-8-44h10l14 58H-50z" fill="#e2452f"/><path d="M14 372h20" stroke="#14263a" stroke-width="5" stroke-linecap="round"/><path d="M-6 402l4-34c2-10 18-10 20 0l-6 24 10 22" stroke="#14263a" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 366l18 8" stroke="#f4cf5c" stroke-width="8" stroke-linecap="round"/><circle cx="8" cy="346" r="14" fill="#0b7a4b"/><path d="M10 346h13a14 14 0 01-9 11z" fill="#f2c9a5"/></g><g fill="#14263a"><circle cx="-34" cy="434" r="14"/><circle cx="34" cy="434" r="14"/></g><g fill="#d9d3c3"><circle cx="-34" cy="434" r="5"/><circle cx="34" cy="434" r="5"/></g></g>
  </svg>
 </header>
 
@@ -226,5 +258,31 @@ footer b{margin-right:auto}
 </main>
 
 <footer><div class="in"><b>Οι εφαρμογές μας</b><a href="#bellgo">BellGo</a><a href="#merokamataki">Μεροκαματάκι</a><a href="#agrogo">AgroGo</a><a href="#olea">Olea AI</a><a href="#eutrophia">Eutrophia</a></div></footer>
+<script>
+{
+ // ό,τι είναι κάτω από την οθόνη εμφανίζεται μαλακά στην κύλιση
+ const secs=[...document.querySelectorAll('main section')];
+ if('IntersectionObserver' in window){
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{
+   if(!e.isIntersecting)return;
+   seen.unobserve(e.target);e.target.classList.add('come');e.target.classList.remove('wait');
+   if(e.target.matches('.top'))e.target.querySelector('img').classList.add('logo-in');
+   setTimeout(()=>e.target.classList.remove('come'),1400);
+  }),{rootMargin:'0px 0px -8% 0px'});
+  for(const s of secs)s.querySelectorAll('.top,.feat li,.cols li,.price div').forEach(el=>{
+   if(el.getBoundingClientRect().top<innerHeight)return;
+   el.style.setProperty('--i',el.matches('.cols li,.price div')?[...el.parentNode.children].indexOf(el):0);
+   el.classList.add('wait');seen.observe(el);
+  });
+  // στο μενού φωτίζεται η εφαρμογή που διαβάζετε
+  const links=[...document.querySelectorAll('nav a')];
+  const now=new IntersectionObserver(es=>es.forEach(e=>{
+   const a=links.find(l=>l.hash==='#'+e.target.id);
+   e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
+  }),{rootMargin:'-45% 0px -54% 0px'});
+  secs.forEach(s=>now.observe(s));
+ }
+}
+</script>
 </body>
 </html>
